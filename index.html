@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapid Crisis Response</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="app-container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i data-lucide="shield-alert" class="brand-icon"></i>
+                <span>Rapid Crisis Response</span>
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn active" data-target="dashboard"><i data-lucide="layout-dashboard"></i>
+                    Dashboard</button>
+                <button class="nav-btn" data-target="guest-portal"><i data-lucide="user"></i> Guest Portal</button>
+                <button class="nav-btn" data-target="responder-view"><i data-lucide="radio-receiver"></i> Responder
+                    View</button>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-danger" id="trigger-alarm-btn"><i data-lucide="bell-ring"></i> Trigger General
+                    Alarm</button>
+            </div>
+        </nav>
+
+        <!-- Global Alert Banner (Hidden by default) -->
+        <div id="global-alert" class="alert-banner hidden">
+            <div class="alert-content">
+                <i data-lucide="alert-triangle" class="alert-icon pulse"></i>
+                <div class="alert-text">
+                    <strong>ACTIVE EMERGENCY:</strong> <span id="alert-message">Fire reported in Sector B. Evacuate
+                        immediately.</span>
+                </div>
+            </div>
+            <button class="btn-close-alert" id="close-alert-btn"><i data-lucide="x"></i></button>
+        </div>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            <!-- Views will be injected here via app.js -->
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="report-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Report Incident</h2>
+                <button class="btn-close-modal" id="close-report-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="report-form">
+                    <div class="form-group">
+                        <label>Incident Type</label>
+                        <div class="incident-types">
+                            <button type="button" class="type-btn" data-type="fire"><i data-lucide="flame"></i>
+                                Fire</button>
+                            <button type="button" class="type-btn" data-type="medical"><i data-lucide="activity"></i>
+                                Medical</button>
+                            <button type="button" class="type-btn" data-type="security"><i data-lucide="shield"></i>
+                                Security</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" placeholder="e.g., Room 412, Lobby, Pool Area" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="details">Additional Details</label>
+                        <textarea id="details" rows="3" placeholder="Describe the situation..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Submit Report</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+
+</html>
