@@ -187,6 +187,8 @@ const reportModal = document.getElementById('report-modal');
 const closeReportModalBtn = document.getElementById('close-report-modal');
 const reportForm = document.getElementById('report-form');
 const typeBtns = document.querySelectorAll('.type-btn');
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const navMenu = document.getElementById('nav-menu');
 
 // Initialize Application
 function init() {
@@ -304,8 +306,20 @@ function setupEventListeners() {
                 currentView = targetView;
                 renderView(currentView);
             }
+
+            // Close mobile menu if open
+            if (navMenu && window.innerWidth <= 768) {
+                navMenu.classList.remove('open');
+            }
         });
     });
+
+    // Mobile Menu Toggle
+    if (mobileMenuBtn && navMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('open');
+        });
+    }
 
     // Alert Banner
     triggerAlarmBtn.addEventListener('click', () => {

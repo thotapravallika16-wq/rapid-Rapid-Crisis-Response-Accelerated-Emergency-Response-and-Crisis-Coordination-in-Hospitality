@@ -20,20 +20,27 @@
     <div id="app-container">
         <!-- Navigation -->
         <nav class="navbar">
-            <div class="nav-brand">
-                <i data-lucide="shield-alert" class="brand-icon"></i>
-                <span>Rapid Crisis Response</span>
+            <div class="navbar-header">
+                <div class="nav-brand">
+                    <i data-lucide="shield-alert" class="brand-icon"></i>
+                    <span>Rapid Crisis Response</span>
+                </div>
+                <button class="hamburger-btn" id="mobile-menu-btn">
+                    <i data-lucide="menu"></i>
+                </button>
             </div>
-            <div class="nav-links">
-                <button class="nav-btn active" data-target="dashboard"><i data-lucide="layout-dashboard"></i>
-                    Dashboard</button>
-                <button class="nav-btn" data-target="guest-portal"><i data-lucide="user"></i> Guest Portal</button>
-                <button class="nav-btn" data-target="responder-view"><i data-lucide="radio-receiver"></i> Responder
-                    View</button>
-            </div>
-            <div class="nav-actions">
-                <button class="btn btn-danger" id="trigger-alarm-btn"><i data-lucide="bell-ring"></i> Trigger General
-                    Alarm</button>
+            <div class="nav-menu" id="nav-menu">
+                <div class="nav-links">
+                    <button class="nav-btn active" data-target="dashboard"><i data-lucide="layout-dashboard"></i>
+                        Dashboard</button>
+                    <button class="nav-btn" data-target="guest-portal"><i data-lucide="user"></i> Guest Portal</button>
+                    <button class="nav-btn" data-target="responder-view"><i data-lucide="radio-receiver"></i> Responder
+                        View</button>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn btn-danger" id="trigger-alarm-btn"><i data-lucide="bell-ring"></i> Trigger General
+                        Alarm</button>
+                </div>
             </div>
         </nav>
 
